@@ -1,0 +1,55 @@
+:root {
+  // Colores
+  --color-primary: #c3f5ff;
+  --color-on-primary: #00363d;
+  --color-primary-container: #00e5ff;
+  --color-on-primary-container: #004f58;
+  --color-secondary: #98d0da;
+  --color-secondary-container: #11505a;
+  --color-on-secondary-container: #b3ecf7;
+  --color-tertiary: #ffeac0;
+
+  --color-background: #080f11;
+  --color-background-rgb: 8, 15, 17;
+  --color-surface: #0d1516;
+  --color-surface-low: #151d1e;
+  --color-surface-container: #192122;
+  --color-surface-high: #242b2d;
+
+  --color-on-surface: #dce4e5;
+  --color-on-surface-variant: #bac9cc;
+  --color-outline: #849396;
+  --color-outline-variant: #3b494c;
+
+  // Tipografía
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Ubuntu', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  // Espaciado
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 64px;
+
+  // Bordes
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  // Animaciones
+  --duration-fast: 150ms;
+  --duration-surface: 280ms;
+  --ease-standard: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+
+  // Capas globales (así nunca pelean los z-index)
+  --z-wallpaper: -1;
+  --z-header: 30;
+  --z-backdrop: 40;
+  --z-mobile-nav: 50;
+}

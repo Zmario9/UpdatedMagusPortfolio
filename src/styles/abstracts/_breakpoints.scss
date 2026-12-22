@@ -1,0 +1,20 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+);
+
+@mixin respond-above($size) {
+  $value: map.get($breakpoints, $size);
+
+  @if not $value {
+    @error "Breakpoint desconocido: '#{$size}'. Usa sm, md, lg o xl.";
+  }
+
+  @media (min-width: $value) {
+    @content;
+  }
+}

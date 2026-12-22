@@ -1,46 +1,39 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/mixins' as mx;
+@use 'abstracts/placeholders';
+
 :host {
   display: block;
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: var(--z-header);
 }
 
 .site-header {
   border-bottom: 1px solid var(--color-outline-variant);
-  background-color: rgba(8, 15, 17, 0.85);
-  backdrop-filter: blur(8px);
+  @include mx.glass-surface(0.85, 8px);
 
   &__inner {
-    max-width: 72rem; // max-w-6xl
-    height: 4rem; // h-16
-    margin: 0 auto;
-    padding: 0 16px;
+    @extend %container-layout;
+    height: 4rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-
-    @media (min-width: 768px) {
-      padding: 0 24px;
-    }
+    gap: var(--space-md);
   }
 
   &__brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-sm);
     color: var(--color-on-surface);
     text-decoration: none;
-    border-radius: 4px;
-    transition: color 150ms ease-out;
+    border-radius: var(--radius-sm);
+    @include mx.state-transition(color);
+    @include mx.focus-ring();
 
     &:hover {
       color: var(--color-primary);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
     }
   }
 
@@ -57,14 +50,13 @@
     letter-spacing: -0.025em;
   }
 
-  // Oculto en móvil, visible desde 768px (md:flex)
   &__nav {
     display: none;
     align-items: center;
     height: 100%;
-    gap: 24px;
+    gap: var(--space-lg);
 
-    @media (min-width: 768px) {
+    @include bp.respond-above('md') {
       display: flex;
     }
   }
@@ -80,26 +72,21 @@
     font-weight: 500;
     color: var(--color-on-surface-variant);
     text-decoration: none;
-    transition:
-      color 150ms ease-out,
-      background-color 150ms ease-out,
-      border-color 150ms ease-out;
+    @include mx.state-transition(color, background-color, border-color);
 
     &::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -1px; // -1px lo monta justo sobre el borde del header; usa 0 si lo quieres pegado justo arriba
+      bottom: -1px;
       height: 2px;
-      background-color: var(
-        --color-primary
-      ); // usa --color-primary para que contraste con el borde del header
+      background-color: var(--color-primary);
       opacity: 0;
       transform: scaleX(0);
       transition:
-        transform 100ms ease-out,
-        opacity 100ms ease-out;
+        transform 100ms var(--ease-standard),
+        opacity 100ms var(--ease-standard);
     }
 
     &:hover {
@@ -112,124 +99,18 @@
     }
 
     &--cta {
-      height: auto; // evita que la píldora de Contactos se estire al 100%
-      justify-content: center;
-      padding: 4px 16px;
-      border-radius: 9999px;
-      background-color: var(--color-surface-container);
-      border: 1px solid var(--color-outline-variant);
-      color: var(--color-primary);
+      @extend %pill-cta;
+      height: auto;
 
       &::after {
-        display: none; // la píldora no lleva línea inferior
-      }
-
-      &:hover {
-        border-color: var(--color-primary);
-        background-color: var(--color-secondary-container);
-        color: var(--color-on-secondary-container);
+        display: none;
       }
     }
   }
+}
 
-  // Visible en móvil, oculto desde 768px (md:hidden)
-  &__menu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background-color: var(--color-surface-container);
-    border: 1px solid var(--color-outline-variant);
-    color: var(--color-on-surface);
-    cursor: pointer;
-    transition:
-      color 150ms ease-out,
-      border-color 150ms ease-out;
-
-    .material-symbols-outlined {
-      transition: transform 200ms ease-out;
-    }
-
-    &[aria-expanded='true'] .material-symbols-outlined {
-      transform: rotate(90deg);
-    }
-
-    &:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-
-    @media (min-width: 768px) {
-      display: none;
-    }
-  }
-
-  &__drawer {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    border-top: 0 solid transparent;
-    background-color: rgba(21, 29, 30, 0.95);
-    transition:
-      grid-template-rows 280ms cubic-bezier(0.2, 0, 0, 1),
-      opacity 220ms ease-out,
-      border-top-color 280ms ease-out;
-
-    &--open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      border-top: 1px solid var(--color-outline-variant);
-    }
-
-    @media (min-width: 768px) {
-      display: none;
-    }
-  }
-
-  &__drawer-list {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  &__drawer-inner {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  &__drawer-link {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 16px;
-    line-height: 26px;
-    color: var(--color-on-surface);
-    text-decoration: none;
-    transition:
-      color 150ms ease-out,
-      background-color 150ms ease-out,
-      border-color 150ms ease-out;
-
-    &:hover {
-      background-color: var(--color-surface-container);
-      color: var(--color-primary);
-    }
-
-    &--cta {
-      color: var(--color-primary);
-      background-color: var(--color-surface-container);
-      border: 1px solid var(--color-outline-variant);
-
-      &:hover {
-        border-color: var(--color-primary);
-      }
-    }
+@include mx.reduced-motion {
+  .site-header__link::after {
+    transition: none;
   }
 }

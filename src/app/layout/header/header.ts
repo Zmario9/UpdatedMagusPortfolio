@@ -1,10 +1,5 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-
-interface NavItem {
-  label: string;
-  href: string;
-  isHighlighted?: boolean;
-}
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { DEFAULT_NAV_ITEMS, NavItem } from '../navigation.config';
 
 @Component({
   selector: 'app-header',
@@ -14,26 +9,8 @@ interface NavItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  protected readonly isMobileMenuOpen = signal(false);
-
-  protected readonly navItems: readonly NavItem[] = [
-    { label: 'Sobre mí', href: '#sobre-mi' },
-    { label: 'Tecnologías', href: '#tecnologias' },
-    { label: 'Mis proyectos', href: '#mis-proyectos' },
-    { label: 'Certificaciones', href: '#certificaciones' },
-    { label: 'Contactos', href: '#contactos', isHighlighted: true },
-  ];
-
-  protected toggleMobileMenu(): void {
-    this.isMobileMenuOpen.update((isOpen) => !isOpen);
-  }
-
-  protected closeMobileMenu(): void {
-    this.isMobileMenuOpen.set(false);
-  }
-  protected onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeMobileMenu();
-    }
-  }
+  readonly brandLabel = input('<MagusDeveloper />');
+  readonly brandIcon = input('terminal');
+  readonly brandHref = input('#inicio');
+  readonly navItems = input<readonly NavItem[]>(DEFAULT_NAV_ITEMS);
 }

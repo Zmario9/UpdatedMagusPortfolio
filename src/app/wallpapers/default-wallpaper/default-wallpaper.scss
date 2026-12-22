@@ -1,3 +1,6 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/mixins' as mx;
+
 :host {
   display: block;
 }
@@ -5,10 +8,10 @@
 .space-wallpaper {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-wallpaper);
   overflow: hidden;
   pointer-events: none;
-  background-color: #080f11;
+  background-color: var(--color-background);
   isolation: isolate;
 
   &__canvas {
@@ -32,7 +35,7 @@
     height: 6rem;
     animation: pcAppearCycle 11s ease-in-out infinite;
 
-    @media (min-width: 768px) {
+    @include bp.respond-above('md') {
       right: 4rem;
       width: 9rem;
       height: 9rem;
@@ -47,7 +50,7 @@
     opacity: 0;
     animation: pcAppearCycle 13s ease-in-out 5.5s infinite;
 
-    @media (min-width: 768px) {
+    @include bp.respond-above('md') {
       left: 3.5rem;
       width: 8rem;
       height: 8rem;
@@ -63,11 +66,11 @@
     opacity: 0;
     animation: pcAppearCycle 15s ease-in-out 2.5s infinite;
 
-    @media (min-width: 640px) {
+    @include bp.respond-above('sm') {
       display: block;
     }
 
-    @media (min-width: 768px) {
+    @include bp.respond-above('md') {
       right: 7rem;
       width: 7rem;
       height: 7rem;
@@ -93,7 +96,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include mx.reduced-motion {
   .pixel-art-sprite {
     animation: none;
     opacity: 0.45;

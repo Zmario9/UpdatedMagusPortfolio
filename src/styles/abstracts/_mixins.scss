@@ -1,0 +1,27 @@
+@mixin glass-surface($alpha: 0.85, $blur: 8px) {
+  background-color: rgba(var(--color-background-rgb), $alpha);
+  backdrop-filter: blur($blur);
+}
+
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: $offset;
+  }
+}
+
+@mixin state-transition($properties...) {
+  $transitions: ();
+
+  @each $prop in $properties {
+    $transitions: append($transitions, $prop var(--duration-fast) var(--ease-standard), comma);
+  }
+
+  transition: $transitions;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

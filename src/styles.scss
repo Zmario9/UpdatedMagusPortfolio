@@ -1,44 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
-
-:root {
-  --color-background: #080f11;
-  --color-surface-low: #151d1e;
-  --color-surface-container: #192122;
-  --color-primary: #c3f5ff;
-  --color-secondary-container: #11505a;
-  --color-on-secondary-container: #b3ecf7;
-  --color-on-surface: #dce4e5;
-  --color-on-surface-variant: #bac9cc;
-  --color-outline-variant: #3b494c;
-
-  --font-body: 'Ubuntu', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-}
-
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: var(--color-on-surface);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-}
-
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  overflow: hidden;
-  vertical-align: middle;
-}
+@use 'base/fonts';
+@use 'base/tokens';
+@use 'base/reset';
+@use 'base/icons';

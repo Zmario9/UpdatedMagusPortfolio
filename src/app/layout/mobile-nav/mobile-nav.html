@@ -1,0 +1,42 @@
+<!-- Backdrop semi-transparente -->
+<div
+  class="mobile-nav__backdrop"
+  [class.mobile-nav__backdrop--open]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
+  [attr.inert]="!isOpen() ? '' : null"
+  (click)="onBackdropClick($event)"
+>
+  <ng-content />
+</div>
+
+<!-- Menú flotante con slide hacia la izquierda -->
+<nav
+  id="mobile-nav-drawer"
+  aria-label="Navegación móvil"
+  class="mobile-nav__drawer"
+  [class.mobile-nav__drawer--open]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
+  [attr.inert]="!isOpen() ? '' : null"
+>
+  <div class="mobile-nav__list">
+    @for (item of navItems(); track item.href) {
+      <a [href]="item.href" class="mobile-nav__link" (click)="closeMenu()">
+        {{ item.label }}
+      </a>
+    }
+  </div>
+</nav>
+
+<!-- Botón flotante (FAB) abajo a la derecha -->
+<button
+  type="button"
+  class="mobile-nav__fab"
+  aria-label="Abrir menú de navegación"
+  aria-controls="mobile-nav-drawer"
+  [attr.aria-expanded]="isOpen()"
+  (click)="toggleMenu()"
+>
+  <span class="material-symbols-outlined" aria-hidden="true">
+    {{ isOpen() ? 'close' : 'menu' }}
+  </span>
+</button>
