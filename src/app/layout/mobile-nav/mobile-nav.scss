@@ -5,7 +5,7 @@
 :host {
   display: contents;
 
-  @include bp.respond-above('md') {
+  @include bp.respond-above('lg') {
     display: none;
   }
 }
