@@ -1,0 +1,71 @@
+<div
+  class="site-header__backdrop"
+  [class.site-header__backdrop--open]="isMobileMenuOpen()"
+  [attr.inert]="!isMobileMenuOpen() ? '' : null"
+  (click)="onBackdropClick($event)"
+>
+  <!-- Aquí en el futuro podrás poner publicidad, un banner o un <ng-content /> -->
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <!-- Marca / Logo -->
+    <a href="#inicio" class="site-header__brand" (click)="closeMobileMenu()">
+      <span class="material-symbols-outlined site-header__brand-icon" aria-hidden="true">
+        terminal
+      </span>
+      <span class="site-header__brand-text">&lt;MagusDeveloper /&gt;</span>
+    </a>
+
+    <!-- Navegación Desktop -->
+    <nav aria-label="Navegación principal" class="site-header__nav">
+      @for (item of navItems; track item.href) {
+        <a
+          [href]="item.href"
+          class="site-header__link"
+          [class.site-header__link--cta]="item.isHighlighted"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- Botón menú móvil -->
+    <button
+      type="button"
+      class="site-header__menu-btn"
+      aria-label="Abrir menú de navegación"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-controls="mobile-nav-drawer"
+      (click)="toggleMobileMenu()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ isMobileMenuOpen() ? 'close' : 'menu' }}
+      </span>
+    </button>
+  </div>
+
+  <!-- Menú desplegable móvil -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Navegación móvil"
+    class="site-header__drawer"
+    [class.site-header__drawer--open]="isMobileMenuOpen()"
+    [attr.inert]="!isMobileMenuOpen() ? '' : null"
+  >
+    <div class="site-header__drawer-inner">
+      <div class="site-header__drawer-list">
+        @for (item of navItems; track item.href) {
+          <a
+            [href]="item.href"
+            class="site-header__drawer-link"
+            [class.site-header__drawer-link--cta]="item.isHighlighted"
+            (click)="closeMobileMenu()"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </div>
+    </div>
+  </nav>
+</header>
