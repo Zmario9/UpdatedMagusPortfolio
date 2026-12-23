@@ -1,0 +1,57 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/placeholders';
+
+:host {
+  display: block;
+}
+
+.about {
+  &__card {
+    @extend %surface-card;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+
+    @include bp.respond-above('md') {
+      padding: var(--space-xl);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  &__eyebrow {
+    @extend %section-eyebrow;
+  }
+
+  &__icon {
+    font-size: 18px;
+    color: var(--color-secondary);
+  }
+
+  &__title {
+    @extend %section-title;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+
+    @include bp.respond-above('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__paragraph {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-on-surface-variant);
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,18 @@
+<section class="hero" aria-label="Presentación">
+  <span class="hero__eyebrow">{{ eyebrow() }}</span>
+
+  <h1 class="hero__title">
+    <span class="hero__prefix--desktop">Soy un desarrollador de</span>
+    <span class="hero__prefix--mobile">Soy un dev de</span>
+    <span class="hero__role-line">
+      <span class="hero__highlight">{{ currentRole() }}</span><span class="hero__cursor" aria-hidden="true">|</span>
+    </span>
+  </h1>
+
+  <p class="hero__summary">{{ summary() }}</p>
+
+  <div class="hero__actions">
+    <a href="#mis-proyectos" class="hero__btn-primary">Explorar proyectos</a>
+    <a href="#contactos" class="hero__btn-secondary">Contactar</a>
+  </div>
+</section>

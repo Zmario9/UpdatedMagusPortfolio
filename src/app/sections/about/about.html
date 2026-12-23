@@ -1,0 +1,16 @@
+<section id="sobre-mi" class="about">
+  <article class="about__card">
+    <header class="about__header">
+      <span class="about__eyebrow">01 // SOBRE MÍ</span>
+      <span class="material-symbols-outlined about__icon" aria-hidden="true">person</span>
+    </header>
+
+    <h2 class="about__title">¿Quién soy?</h2>
+
+    <div class="about__grid">
+      @for (text of paragraphs; track $index) {
+        <p class="about__paragraph">{{ text }}</p>
+      }
+    </div>
+  </article>
+</section>
