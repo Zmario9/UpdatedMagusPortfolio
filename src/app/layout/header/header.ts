@@ -13,4 +13,5 @@ export class Header {
   readonly brandIcon = input('terminal');
   readonly brandHref = input('#inicio');
   readonly navItems = input<readonly NavItem[]>(DEFAULT_NAV_ITEMS);
+  readonly activeHref = input<string | null>(null);
 }

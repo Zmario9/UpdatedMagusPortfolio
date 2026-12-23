@@ -25,6 +25,8 @@
   &__brand {
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
     gap: var(--space-sm);
     color: var(--color-on-surface);
     text-decoration: none;
@@ -64,6 +66,7 @@
   &__link {
     position: relative;
     display: inline-flex;
+    white-space: nowrap;
     align-items: center;
     height: 100%;
     font-size: 14px;
@@ -89,7 +92,8 @@
         opacity 100ms var(--ease-standard);
     }
 
-    &:hover {
+    &:hover,
+    &--active {
       color: var(--color-primary);
 
       &::after {
@@ -104,6 +108,12 @@
 
       &::after {
         display: none;
+      }
+
+      &.site-header__link--active {
+        border-color: var(--color-primary);
+        background-color: var(--color-secondary-container);
+        color: var(--color-on-secondary-container);
       }
     }
   }

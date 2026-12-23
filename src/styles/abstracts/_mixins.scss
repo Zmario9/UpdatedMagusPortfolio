@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 @mixin glass-surface($alpha: 0.85, $blur: 8px) {
   background-color: rgba(var(--color-background-rgb), $alpha);
   backdrop-filter: blur($blur);
@@ -14,7 +16,7 @@
   $transitions: ();
 
   @each $prop in $properties {
-    $transitions: append($transitions, $prop var(--duration-fast) var(--ease-standard), comma);
+    $transitions: list.append($transitions, $prop var(--duration-fast) var(--ease-standard), comma);
   }
 
   transition: $transitions;

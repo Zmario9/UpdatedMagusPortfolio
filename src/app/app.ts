@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, DestroyRef, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DefaultWallpaper } from './wallpapers/default-wallpaper/default-wallpaper';
 import { Header } from './layout/header/header';
 import { MobileNav } from './layout/mobile-nav/mobile-nav';
+import { DEFAULT_NAV_ITEMS } from './layout/navigation.config';
+import { ScrollSpyService } from './layout/scroll-spy';
 
 @Component({
   selector: 'app-root',
@@ -11,5 +13,24 @@ import { MobileNav } from './layout/mobile-nav/mobile-nav';
   styleUrl: './app.scss'
 })
 export class App {
+  private readonly scrollSpy = inject(ScrollSpyService);
+  private readonly destroyRef = inject(DestroyRef);
+
   protected readonly title = signal('UpdatedMagusPortfolio');
+  protected readonly activeHref = this.scrollSpy.activeHref;
+
+  constructor() {
+    afterNextRender(() => {
+      const sectionIds = [
+        'inicio',
+        ...DEFAULT_NAV_ITEMS.map((item) => item.href.replace('#', '')),
+      ];
+      this.scrollSpy.observe(sectionIds);
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.scrollSpy.disconnect();
+    });
+  }
+
 }

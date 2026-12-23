@@ -14,6 +14,7 @@ import { DEFAULT_NAV_ITEMS, NavItem } from '../navigation.config';
 export class MobileNav {
   readonly navItems = input<readonly NavItem[]>(DEFAULT_NAV_ITEMS);
   protected readonly isOpen = signal(false);
+  readonly activeHref = input<string | null>(null);
 
   protected toggleMenu(): void {
     this.isOpen.update((open) => !open);
