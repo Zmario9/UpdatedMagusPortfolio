@@ -1,11 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
-  afterNextRender,
-  inject,
+  effect,
   signal,
+  untracked,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -20,7 +19,6 @@ import { createSpaceScene, renderSpaceScene } from './space-scene.renderer';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DefaultWallpaper {
-  private readonly destroyRef = inject(DestroyRef);
   private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('spaceCanvas');
   private readonly pcAnchorRefs = viewChildren<ElementRef<HTMLElement>>('pcAnchor');
 
@@ -40,8 +38,16 @@ export class DefaultWallpaper {
   private resizeTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
-    afterNextRender(() => {
-      this.initializeCanvas();
+    effect((onCleanup) => {
+      const canvas = this.canvasRef()?.nativeElement;
+      if (typeof window === 'undefined' || !canvas) {
+        return;
+      }
+
+      const cleanup = untracked(() => this.initializeCanvas(canvas));
+      if (cleanup) {
+        onCleanup(cleanup);
+      }
     });
   }
 
@@ -77,10 +83,9 @@ export class DefaultWallpaper {
     }
   }
 
-  private initializeCanvas(): void {
-    const canvas = this.canvasRef()?.nativeElement;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) {
+  private initializeCanvas(canvas: HTMLCanvasElement): (() => void) | void {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
       return;
     }
 
@@ -152,7 +157,7 @@ export class DefaultWallpaper {
       startLoop();
     }
 
-    this.destroyRef.onDestroy(() => {
+    return () => {
       stopLoop();
       if (this.resizeTimeoutId !== null) {
         clearTimeout(this.resizeTimeoutId);
@@ -161,7 +166,7 @@ export class DefaultWallpaper {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-    });
+    };
   }
 
   private resize(canvas: HTMLCanvasElement): void {

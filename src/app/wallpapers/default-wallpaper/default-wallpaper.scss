@@ -21,57 +21,56 @@
   }
 }
 
-.pixel-art-sprite {
+.pixel-pc-anchor {
   position: absolute;
+  will-change: transform;
+
+  &--compact {
+    display: none;
+
+    @include bp.respond-above('sm') {
+      display: block;
+    }
+  }
+}
+
+.pixel-art-sprite {
+  display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   mix-blend-mode: screen;
   will-change: opacity, transform;
 
   &--crt {
-    top: 6rem;
-    right: 1.5rem;
     width: 6rem;
     height: 6rem;
     animation: pcAppearCycle 11s ease-in-out infinite;
 
     @include bp.respond-above('md') {
-      right: 4rem;
       width: 9rem;
       height: 9rem;
     }
   }
 
   &--laptop {
-    top: 50%;
-    left: 1rem;
     width: 6rem;
     height: 6rem;
     opacity: 0;
     animation: pcAppearCycle 13s ease-in-out 5.5s infinite;
 
     @include bp.respond-above('md') {
-      left: 3.5rem;
       width: 8rem;
       height: 8rem;
     }
   }
 
   &--compact {
-    display: none;
-    bottom: 7rem; // antes era 4rem
-    right: 3rem;
     width: 5rem;
     height: 5rem;
     opacity: 0;
     animation: pcAppearCycle 15s ease-in-out 2.5s infinite;
 
-    @include bp.respond-above('sm') {
-      display: block;
-    }
-
     @include bp.respond-above('md') {
-      right: 7rem;
       width: 7rem;
       height: 7rem;
     }
@@ -97,9 +96,13 @@
 }
 
 @include mx.reduced-motion {
+  .pixel-pc-anchor,
+  .pixel-art-sprite {
+    will-change: auto;
+  }
+
   .pixel-art-sprite {
     animation: none;
     opacity: 0.45;
-    will-change: auto;
   }
 }
