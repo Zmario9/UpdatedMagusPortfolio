@@ -1,0 +1,38 @@
+<div
+  class="detail-modal"
+  role="dialog"
+  aria-modal="true"
+  [class.detail-modal--open]="isOpen()"
+  [attr.aria-hidden]="!isOpen()"
+  [attr.inert]="!isOpen() ? '' : null"
+  [attr.aria-labelledby]="titleId"
+  (click)="onBackdropClick($event)"
+>
+  <div class="detail-modal__panel">
+    <header class="detail-modal__header">
+      <div class="detail-modal__heading">
+        @if (eyebrow()) {
+          <span class="detail-modal__eyebrow">{{ eyebrow() }}</span>
+        }
+        <h3 [id]="titleId" class="detail-modal__title">{{ title() }}</h3>
+      </div>
+
+      <button
+        type="button"
+        class="detail-modal__close"
+        aria-label="Cerrar ventana"
+        (click)="close()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="detail-modal__body">
+      <ng-content />
+    </div>
+
+    <footer class="detail-modal__footer">
+      <ng-content select="[modalFooter]" />
+    </footer>
+  </div>
+</div>
