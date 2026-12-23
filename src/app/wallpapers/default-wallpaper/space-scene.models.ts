@@ -30,6 +30,7 @@ export interface Star {
   vy: number;
   twinklePhase: number;
   tint: string;
+  parallax: number;
 }
 
 export interface Sparkle {
@@ -39,6 +40,7 @@ export interface Sparkle {
   alpha: number;
   phase: number;
   color: string;
+  parallax: number;
 }
 
 export interface Comet {
@@ -59,6 +61,7 @@ export interface BinaryParticle {
   alpha: number;
   vy: number;
   vx: number;
+  parallax: number;
 }
 
 export interface SpaceSceneState {
@@ -74,7 +77,23 @@ export interface SpaceSceneState {
 export interface RenderOptions {
   time: number;
   scrollRatio: number;
+  scrollDelta: number;
   prefersReducedMotion: boolean;
+}
+
+export interface PcZone {
+  readonly minX: number;
+  readonly maxX: number;
+  readonly minY: number;
+  readonly maxY: number;
+}
+
+export interface PcAnchorPosition {
+  left: number;
+  top: number;
+  parallax: number;
+  zoneIndex: number;
+  spawnScrollY: number;
 }
 
 export const BINARY_DIGITS: readonly ('0' | '1')[] = ['0', '1'];
@@ -135,4 +154,11 @@ export const NEBULA_PRESETS: readonly NebulaPreset[] = [
     colorMid: 'rgba(7, 89, 133, 0.10)',
     phase: 5.1,
   },
+];
+
+export const PC_ZONES: readonly PcZone[] = [
+  { minX: 4, maxX: 30, minY: 10, maxY: 36 },
+  { minX: 56, maxX: 78, minY: 10, maxY: 38 },
+  { minX: 6, maxX: 34, minY: 48, maxY: 72 },
+  { minX: 54, maxX: 76, minY: 48, maxY: 72 },
 ];

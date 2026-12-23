@@ -10,6 +10,11 @@ import {
   Star,
 } from './space-scene.models';
 
+function wrapCoord(value: number, min: number, max: number): number {
+  const range = max - min;
+  return ((((value - min) % range) + range) % range) + min;
+}
+
 export function createSpaceScene(width: number, height: number): SpaceSceneState {
   const baseRadius = Math.max(width, height);
   const area = width * height;
@@ -27,25 +32,33 @@ export function createSpaceScene(width: number, height: number): SpaceSceneState
   }));
 
   const starCount = Math.min(200, Math.floor(area / 7500));
-  const stars: Star[] = Array.from({ length: starCount }, (_, i) => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    radius: Math.random() * 1.4 + 0.3,
-    alpha: Math.random() * 0.75 + 0.2,
-    vy: Math.random() * 0.16 + 0.04,
-    twinklePhase: Math.random() * Math.PI * 2,
-    tint: i % 3 === 0 ? '167, 243, 208' : i % 3 === 1 ? '165, 243, 252' : '255, 255, 255',
-  }));
+  const stars: Star[] = Array.from({ length: starCount }, (_, i) => {
+    const radius = Math.random() * 1.4 + 0.3;
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius,
+      alpha: Math.random() * 0.75 + 0.2,
+      vy: Math.random() * 0.16 + 0.04,
+      parallax: 0.08 + (radius / 1.7) * 0.28,
+      twinklePhase: Math.random() * Math.PI * 2,
+      tint: i % 3 === 0 ? '167, 243, 208' : i % 3 === 1 ? '165, 243, 252' : '255, 255, 255',
+    };
+  });
 
   const sparkleCount = Math.min(22, Math.floor(area / 48000));
-  const sparkles: Sparkle[] = Array.from({ length: sparkleCount }, (_, s) => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    size: Math.random() * 8 + 5,
-    alpha: Math.random() * 0.55 + 0.25,
-    phase: Math.random() * Math.PI * 2,
-    color: s % 2 === 0 ? '165, 243, 252' : '110, 231, 183',
-  }));
+  const sparkles: Sparkle[] = Array.from({ length: sparkleCount }, (_, s) => {
+    const size = Math.random() * 8 + 5;
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size,
+      alpha: Math.random() * 0.55 + 0.25,
+      parallax: 0.2 + (size / 13) * 0.18,
+      phase: Math.random() * Math.PI * 2,
+      color: s % 2 === 0 ? '165, 243, 252' : '110, 231, 183',
+    };
+  });
 
   const comets: Comet[] = Array.from({ length: 3 }, () => ({
     x: Math.random() * width,
@@ -68,6 +81,7 @@ export function createSpaceScene(width: number, height: number): SpaceSceneState
       alpha: Math.random() * 0.3 + 0.1,
       vy: Math.random() * 0.38 + 0.12,
       vx: (Math.random() - 0.5) * 0.1,
+      parallax: 0.14 + ((size - 12) / 5) * 0.16,
     };
   }).sort((a, b) => a.size - b.size);
 
@@ -86,7 +100,7 @@ export function renderSpaceScene(
   drawSparkles(ctx, scene, options);
 
   if (!options.prefersReducedMotion) {
-    drawComets(ctx, scene);
+    drawComets(ctx, scene, options.scrollDelta);
   }
 
   drawBinaryParticles(ctx, scene, options);
@@ -124,15 +138,15 @@ function drawNebulae(
 function drawStars(
   ctx: CanvasRenderingContext2D,
   scene: SpaceSceneState,
-  { time, prefersReducedMotion }: RenderOptions,
+  { time, scrollDelta, prefersReducedMotion }: RenderOptions,
 ): void {
   for (const star of scene.stars) {
     if (!prefersReducedMotion) {
-      star.y -= star.vy;
-      if (star.y < -4) {
-        star.y = scene.height + 4;
+      const nextY = star.y - (star.vy + scrollDelta * star.parallax);
+      if (nextY < -4 || nextY > scene.height + 4) {
         star.x = Math.random() * scene.width;
       }
+      star.y = wrapCoord(nextY, -4, scene.height + 4);
     }
 
     const pulse = prefersReducedMotion
@@ -148,9 +162,17 @@ function drawStars(
 function drawSparkles(
   ctx: CanvasRenderingContext2D,
   scene: SpaceSceneState,
-  { time, prefersReducedMotion }: RenderOptions,
+  { time, scrollDelta, prefersReducedMotion }: RenderOptions,
 ): void {
   for (const sparkle of scene.sparkles) {
+    if (!prefersReducedMotion && scrollDelta !== 0) {
+      const nextY = sparkle.y - scrollDelta * sparkle.parallax;
+      if (nextY < -16 || nextY > scene.height + 16) {
+        sparkle.x = Math.random() * scene.width;
+      }
+      sparkle.y = wrapCoord(nextY, -16, scene.height + 16);
+    }
+
     const pulse = prefersReducedMotion
       ? 1
       : 0.55 + 0.45 * Math.sin(time * 0.0025 + sparkle.phase);
@@ -171,12 +193,16 @@ function drawSparkles(
   }
 }
 
-function drawComets(ctx: CanvasRenderingContext2D, scene: SpaceSceneState): void {
+function drawComets(
+  ctx: CanvasRenderingContext2D,
+  scene: SpaceSceneState,
+  scrollDelta: number,
+): void {
   for (const comet of scene.comets) {
     comet.x += comet.vx;
-    comet.y += comet.vy;
+    comet.y += comet.vy - scrollDelta * 0.2;
 
-    if (comet.x < -120 || comet.y > scene.height + 80) {
+    if (comet.x < -120 || comet.y > scene.height + 80 || comet.y < -80) {
       comet.x = scene.width + Math.random() * 200;
       comet.y = Math.random() * scene.height * 0.5;
     }
@@ -199,26 +225,19 @@ function drawComets(ctx: CanvasRenderingContext2D, scene: SpaceSceneState): void
 function drawBinaryParticles(
   ctx: CanvasRenderingContext2D,
   scene: SpaceSceneState,
-  { prefersReducedMotion }: RenderOptions,
+  { scrollDelta, prefersReducedMotion }: RenderOptions,
 ): void {
   ctx.textBaseline = 'middle';
   let lastFont = '';
 
   for (const particle of scene.binaryParticles) {
     if (!prefersReducedMotion) {
-      particle.y -= particle.vy;
-      particle.x += particle.vx;
-
-      if (particle.y < -20) {
-        particle.y = scene.height + 20;
+      const nextY = particle.y - (particle.vy + scrollDelta * particle.parallax);
+      if (nextY < -20 || nextY > scene.height + 20) {
         particle.x = Math.random() * scene.width;
       }
-      if (particle.x < -30) {
-        particle.x = scene.width + 20;
-      }
-      if (particle.x > scene.width + 30) {
-        particle.x = -20;
-      }
+      particle.y = wrapCoord(nextY, -20, scene.height + 20);
+      particle.x = wrapCoord(particle.x + particle.vx, -30, scene.width + 30);
     }
 
     if (particle.font !== lastFont) {
