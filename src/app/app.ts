@@ -7,6 +7,7 @@ import { DEFAULT_NAV_ITEMS } from './layout/navigation.config';
 import { ScrollSpyService } from './layout/scroll-spy';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
+import { Projects } from './sections/projects/projects';
 import { Footer } from './layout/footer/footer';
 
 @Component({
@@ -18,6 +19,7 @@ import { Footer } from './layout/footer/footer';
     MobileNav, 
     Hero, 
     About, 
+    Projects,
     Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
