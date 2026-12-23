@@ -12,6 +12,9 @@ interface Nebula {
   x: number;
   y: number;
   radius: number;
+  scrollShiftX: number;
+  scrollShiftY: number;
+  scrollScale: number;
   colorInner: string;
   colorMid: string;
   phase: number;
@@ -50,6 +53,7 @@ interface BinaryParticle {
   y: number;
   digit: '0' | '1';
   size: number;
+  font: string;
   alpha: number;
   vy: number;
   vx: number;
@@ -71,8 +75,10 @@ export class DefaultWallpaper {
   private ctx: CanvasRenderingContext2D | null = null;
   private width = 0;
   private height = 0;
+  private scrollRatio = 0;
   private prefersReducedMotion = false;
   private animationFrameId: number | null = null;
+  private resizeTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   private nebulae: Nebula[] = [];
   private stars: Star[] = [];
@@ -81,7 +87,6 @@ export class DefaultWallpaper {
   private binaryParticles: BinaryParticle[] = [];
 
   constructor() {
-    // afterNextRender solo se ejecuta en el navegador (seguro con Angular SSR)
     afterNextRender(() => {
       this.initializeCanvas();
     });
@@ -103,32 +108,77 @@ export class DefaultWallpaper {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const handleResize = (): void => {
-      this.resize(canvas);
-      if (this.prefersReducedMotion) {
-        this.drawFrame(0);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    this.resize(canvas);
-
     const renderLoop = (time: number): void => {
+      this.animationFrameId = null;
       this.drawFrame(time);
-      if (!this.prefersReducedMotion) {
-        this.animationFrameId = window.requestAnimationFrame(renderLoop);
-      }
+      startLoop();
     };
 
-    this.animationFrameId = window.requestAnimationFrame(renderLoop);
+    const startLoop = (): void => {
+      if (this.animationFrameId !== null || this.prefersReducedMotion) {
+        return;
+      }
+      this.animationFrameId = window.requestAnimationFrame(renderLoop);
+    };
 
-    this.destroyRef.onDestroy(() => {
-      window.removeEventListener('resize', handleResize);
+    const stopLoop = (): void => {
       if (this.animationFrameId !== null) {
         window.cancelAnimationFrame(this.animationFrameId);
         this.animationFrameId = null;
       }
+    };
+
+    const handleScroll = (): void => {
+      this.updateScrollRatio();
+    };
+
+    const handleResize = (): void => {
+      if (this.resizeTimeoutId !== null) {
+        clearTimeout(this.resizeTimeoutId);
+      }
+      this.resizeTimeoutId = setTimeout(() => {
+        this.resize(canvas);
+        if (this.prefersReducedMotion) {
+          this.drawFrame(0);
+        }
+      }, 120);
+    };
+
+    const handleVisibilityChange = (): void => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    this.resize(canvas);
+
+    if (this.prefersReducedMotion) {
+      this.drawFrame(0);
+    } else {
+      startLoop();
+    }
+
+    this.destroyRef.onDestroy(() => {
+      stopLoop();
+      if (this.resizeTimeoutId !== null) {
+        clearTimeout(this.resizeTimeoutId);
+        this.resizeTimeoutId = null;
+      }
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     });
+  }
+
+  private updateScrollRatio(): void {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrollRatio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
   }
 
   private resize(canvas: HTMLCanvasElement): void {
@@ -136,7 +186,8 @@ export class DefaultWallpaper {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     this.width = window.innerWidth;
     this.height = window.innerHeight;
 
@@ -144,6 +195,7 @@ export class DefaultWallpaper {
     canvas.height = Math.floor(this.height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    this.updateScrollRatio();
     this.initParticles();
   }
 
@@ -151,47 +203,57 @@ export class DefaultWallpaper {
     const baseRadius = Math.max(this.width, this.height);
 
     this.nebulae = [
-      // Banda diagonal azul-cian profunda
       {
         x: this.width * 0.18,
         y: this.height * 0.28,
         radius: baseRadius * 0.42,
+        scrollShiftX: 0.22,
+        scrollShiftY: -0.1,
+        scrollScale: 0.18,
         colorInner: 'rgba(14, 116, 144, 0.28)',
         colorMid: 'rgba(8, 51, 68, 0.16)',
         phase: 0.4,
       },
-      // Núcleo principal esmeralda-verde brillante
       {
         x: this.width * 0.56,
         y: this.height * 0.36,
         radius: baseRadius * 0.36,
+        scrollShiftX: -0.18,
+        scrollShiftY: 0.16,
+        scrollScale: -0.12,
         colorInner: 'rgba(52, 211, 153, 0.30)',
         colorMid: 'rgba(16, 185, 129, 0.14)',
         phase: 1.5,
       },
-      // Halo cian luminoso superpuesto
       {
         x: this.width * 0.62,
         y: this.height * 0.42,
         radius: baseRadius * 0.28,
+        scrollShiftX: -0.25,
+        scrollShiftY: -0.12,
+        scrollScale: 0.22,
         colorInner: 'rgba(34, 211, 238, 0.26)',
         colorMid: 'rgba(6, 182, 212, 0.10)',
         phase: 2.7,
       },
-      // Extensión diagonal derecha esmeralda-azul
       {
         x: this.width * 0.84,
         y: this.height * 0.55,
         radius: baseRadius * 0.34,
+        scrollShiftX: -0.2,
+        scrollShiftY: -0.15,
+        scrollScale: 0.15,
         colorInner: 'rgba(20, 184, 166, 0.24)',
         colorMid: 'rgba(15, 23, 42, 0.12)',
         phase: 3.9,
       },
-      // Bruma azul cósmica inferior izquierda
       {
         x: this.width * 0.28,
         y: this.height * 0.78,
         radius: baseRadius * 0.36,
+        scrollShiftX: 0.28,
+        scrollShiftY: -0.22,
+        scrollScale: 0.2,
         colorInner: 'rgba(14, 165, 233, 0.20)',
         colorMid: 'rgba(7, 89, 133, 0.10)',
         phase: 5.1,
@@ -242,16 +304,21 @@ export class DefaultWallpaper {
 
     this.binaryParticles = [];
     for (let j = 0; j < binaryCount; j++) {
+      const size = Math.floor(Math.random() * 5) + 12;
       this.binaryParticles.push({
         x: Math.random() * this.width,
         y: Math.random() * this.height,
         digit: BINARY_DIGITS[j % 2],
-        size: Math.floor(Math.random() * 5) + 12,
+        size,
+        font: `${size}px "Space Mono", monospace`,
         alpha: Math.random() * 0.3 + 0.1,
         vy: Math.random() * 0.38 + 0.12,
         vx: (Math.random() - 0.5) * 0.1,
       });
     }
+
+    // Ordenar por tamaño minimiza los cambios de ctx.font en cada frame
+    this.binaryParticles.sort((a, b) => a.size - b.size);
   }
 
   private drawSparkle(x: number, y: number, size: number, alpha: number, rgb: string): void {
@@ -281,23 +348,24 @@ export class DefaultWallpaper {
 
     ctx.clearRect(0, 0, this.width, this.height);
 
-    // Nebulosas esmeralda-cian en capas con brillo aditivo suave
+    // Nebulosas esmeralda-cian reactivas al scroll
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (const nebula of this.nebulae) {
-      const offsetX = this.prefersReducedMotion ? 0 : Math.sin(time * 0.00028 + nebula.phase) * 32;
-      const offsetY = this.prefersReducedMotion ? 0 : Math.cos(time * 0.00022 + nebula.phase) * 24;
-      const nx = nebula.x + offsetX;
-      const ny = nebula.y + offsetY;
+      const driftX = this.prefersReducedMotion ? 0 : Math.sin(time * 0.00028 + nebula.phase) * 32;
+      const driftY = this.prefersReducedMotion ? 0 : Math.cos(time * 0.00022 + nebula.phase) * 24;
+      const nx = nebula.x + driftX + this.scrollRatio * this.width * nebula.scrollShiftX;
+      const ny = nebula.y + driftY + this.scrollRatio * this.height * nebula.scrollShiftY;
+      const nr = Math.max(80, nebula.radius * (1 + this.scrollRatio * nebula.scrollScale));
 
-      const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, nebula.radius);
+      const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
       grad.addColorStop(0, nebula.colorInner);
       grad.addColorStop(0.45, nebula.colorMid);
       grad.addColorStop(1, 'rgba(8, 15, 17, 0)');
 
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(nx, ny, nebula.radius, 0, Math.PI * 2);
+      ctx.arc(nx, ny, nr, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -357,8 +425,9 @@ export class DefaultWallpaper {
       }
     }
 
-    // Ceros y unos flotando en el espacio
+    // Ceros y unos flotando (solo reasigna ctx.font cuando cambia el tamaño)
     ctx.textBaseline = 'middle';
+    let lastFont = '';
     for (const particle of this.binaryParticles) {
       if (!this.prefersReducedMotion) {
         particle.y -= particle.vy;
@@ -374,7 +443,10 @@ export class DefaultWallpaper {
           particle.x = -20;
         }
       }
-      ctx.font = `${particle.size}px "Space Mono", monospace`;
+      if (particle.font !== lastFont) {
+        ctx.font = particle.font;
+        lastFont = particle.font;
+      }
       ctx.fillStyle = `rgba(165, 243, 252, ${particle.alpha.toFixed(3)})`;
       ctx.fillText(particle.digit, particle.x, particle.y);
     }
