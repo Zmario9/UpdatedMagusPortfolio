@@ -26,6 +26,7 @@
           type="button"
           class="projects__arrow-btn"
           aria-label="Proyecto anterior"
+          [disabled]="!canScrollLeft()"
           (click)="scrollCarousel(-1)"
         >
           <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
@@ -34,15 +35,22 @@
           type="button"
           class="projects__arrow-btn"
           aria-label="Siguiente proyecto"
+          [disabled]="!canScrollRight()"
           (click)="scrollCarousel(1)"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          <span class="material-symbols-outlined"  aria-hidden="true">chevron_right</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div #carouselTrack class="projects__track" aria-label="Carrusel horizontal de proyectos">
+  <div 
+    #carouselTrack 
+    class="projects__track" 
+    aria-label="Carrusel horizontal de proyectos"
+    [class.projects__track--fade-left]="canScrollLeft()"
+    [class.projects__track--fade-right]="canScrollRight()"
+    (scroll)="updateScrollEdges()">
     @for (project of filteredProjects(); track project.id) {
       <article class="project-card">
         <div class="project-card__top">

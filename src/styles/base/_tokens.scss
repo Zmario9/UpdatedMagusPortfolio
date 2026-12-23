@@ -56,3 +56,15 @@
   --z-mobile-nav: 50;
   --z-modal: 60;
 }
+
+@property --fade-left {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #000;
+}
+
+@property --fade-right {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #000;
+}
