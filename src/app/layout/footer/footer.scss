@@ -1,0 +1,71 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/placeholders';
+
+:host {
+  display: block;
+}
+
+.site-footer {
+  position: relative;
+  margin-top: var(--space-xl);
+
+  &__horizon {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    pointer-events: none;
+  }
+
+  &__scene {
+    display: block;
+    width: 100%;
+    height: 6rem;
+
+    @include bp.respond-above('md') {
+      height: 8rem;
+    }
+  }
+
+  &__ground {
+    margin-top: -1px;
+    background-color: var(--color-background);
+  }
+
+  &__inner {
+    @extend %container-layout;
+    padding-top: var(--space-md);
+    // Espacio extra en móvil y tablet vertical para que el botón FAB no tape el texto
+    padding-bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    text-align: center;
+
+    @include bp.respond-above('sm') {
+      flex-direction: row;
+      text-align: left;
+    }
+
+    @include bp.respond-above('lg') {
+      padding-bottom: var(--space-lg);
+    }
+  }
+
+  &__copy,
+  &__tagline {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  &__copy {
+    color: var(--color-on-surface-variant);
+  }
+
+  &__tagline {
+    color: var(--color-outline);
+  }
+}

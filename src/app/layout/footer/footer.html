@@ -1,0 +1,99 @@
+<footer class="site-footer">
+  <!-- Silueta del horizonte nocturno sobre el cielo estrellado -->
+  <div class="site-footer__horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="site-footer__scene">
+      <defs>
+        <!-- Relleno con reflejo suave de nebulosa arriba y sombra en la base -->
+        <linearGradient id="nebulaTreeFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#173e45" />
+          <stop offset="55%" stop-color="#0d1e22" />
+          <stop offset="100%" stop-color="#080F11" />
+        </linearGradient>
+
+        <!-- Filo de luz (rim light) que solo ilumina las copas y desaparece en la base -->
+        <linearGradient id="nebulaRimLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#98D0DA" stop-opacity="0.45" />
+          <stop offset="45%" stop-color="#34D399" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#080F11" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Colina con un toque muy sutil de luz superior -->
+        <linearGradient id="nebulaHillFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e1b1f" />
+          <stop offset="45%" stop-color="#080F11" />
+        </linearGradient>
+      </defs>
+
+      <!-- Arbolitos izquierda -->
+      <g
+        fill="url(#nebulaTreeFill)"
+        stroke="url(#nebulaRimLight)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      >
+        <polygon points="85,112 97,74 109,112"></polygon>
+        <polygon points="89,90 97,64 105,90"></polygon>
+        <polygon points="118,110 127,82 136,110"></polygon>
+        <polygon points="210,106 224,62 238,106"></polygon>
+        <polygon points="214,82 224,52 234,82"></polygon>
+        <rect x="338" y="92" width="4" height="16" stroke="none"></rect>
+        <circle cx="340" cy="84" r="11"></circle>
+      </g>
+
+      <!-- Arbolitos centro-izquierda -->
+      <g
+        fill="url(#nebulaTreeFill)"
+        stroke="url(#nebulaRimLight)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      >
+        <polygon points="560,112 570,80 580,112"></polygon>
+        <polygon points="585,111 593,86 601,111"></polygon>
+      </g>
+
+      <!-- Personita minimalista mirando hacia el cielo estrellado -->
+      <g
+        fill="url(#nebulaTreeFill)"
+        stroke="url(#nebulaRimLight)"
+        stroke-width="0.7"
+        stroke-linejoin="round"
+      >
+        <circle cx="885" cy="83" r="3.2"></circle>
+        <path d="M882,87 L888,87 L889,97 L881,97 Z"></path>
+        <rect x="882" y="97" width="2.2" height="10" stroke="none"></rect>
+        <rect x="885.8" y="97" width="2.2" height="10" stroke="none"></rect>
+      </g>
+
+      <!-- Arbolitos derecha -->
+      <g
+        fill="url(#nebulaTreeFill)"
+        stroke="url(#nebulaRimLight)"
+        stroke-width="0.9"
+        stroke-linejoin="round"
+      >
+        <polygon points="1040,108 1052,70 1064,108"></polygon>
+        <polygon points="1044,86 1052,60 1060,86"></polygon>
+        <polygon points="1072,109 1081,80 1090,109"></polygon>
+        <rect x="1220" y="94" width="4" height="16" stroke="none"></rect>
+        <circle cx="1222" cy="87" r="10"></circle>
+        <polygon points="1315,112 1329,68 1343,112"></polygon>
+        <polygon points="1320,88 1329,58 1338,88"></polygon>
+        <polygon points="1352,113 1361,84 1370,113"></polygon>
+      </g>
+
+      <!-- Colina al final para tapar limpio las bases de los árboles -->
+      <path
+        d="M0,112 Q240,94 480,108 T960,102 T1440,110 L1440,130 L0,130 Z"
+        fill="url(#nebulaHillFill)"
+      ></path>
+    </svg>
+  </div>
+
+  <!-- Suelo interior con copyright -->
+  <div class="site-footer__ground">
+    <div class="site-footer__inner">
+      <span class="site-footer__copy">© {{ currentYear }} {{ author() }}</span>
+      <span class="site-footer__tagline">{{ tagline() }}</span>
+    </div>
+  </div>
+</footer>
