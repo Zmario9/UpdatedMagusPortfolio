@@ -7,10 +7,18 @@ import { DEFAULT_NAV_ITEMS } from './layout/navigation.config';
 import { ScrollSpyService } from './layout/scroll-spy';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
+import { Footer } from './layout/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DefaultWallpaper, Header, MobileNav, Hero, About],
+  imports: [
+    RouterOutlet, 
+    DefaultWallpaper, 
+    Header, 
+    MobileNav, 
+    Hero, 
+    About, 
+    Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
