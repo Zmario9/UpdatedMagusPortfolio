@@ -13,7 +13,9 @@
   --color-background-rgb: 8, 15, 17;
   --color-surface: #0d1516;
   --color-surface-low: #151d1e;
+  --color-surface-low-rgb: 21, 29, 30;
   --color-surface-container: #192122;
+  --color-surface-container-rgb: 25, 33, 34;
   --color-surface-high: #242b2d;
 
   --color-on-surface: #dce4e5;
@@ -52,4 +54,5 @@
   --z-header: 30;
   --z-backdrop: 40;
   --z-mobile-nav: 50;
+  --z-modal: 60;
 }
