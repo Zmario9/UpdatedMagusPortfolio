@@ -133,6 +133,7 @@
 .project-card {
   @extend %interactive-card;
   flex: 0 0 84%;
+  min-height: 20rem; 
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
