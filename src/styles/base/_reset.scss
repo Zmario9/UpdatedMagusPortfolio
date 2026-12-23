@@ -21,3 +21,11 @@ body {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
+
+section[id] {
+  scroll-margin-top: 6rem; // compensa la altura del header sticky (4rem + aire)
+}
+
+button {
+  font-family: inherit;
+}
