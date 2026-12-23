@@ -81,7 +81,8 @@
     @include mx.state-transition(color, background-color);
     @include mx.focus-ring();
 
-    &:hover {
+    &:hover,
+    &--active {
       background-color: var(--color-surface-container);
       color: var(--color-primary);
     }

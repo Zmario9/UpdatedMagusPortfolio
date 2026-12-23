@@ -20,7 +20,13 @@
 >
   <div class="mobile-nav__list">
     @for (item of navItems(); track item.href) {
-      <a [href]="item.href" class="mobile-nav__link" (click)="closeMenu()">
+      <a
+        [href]="item.href"
+        class="mobile-nav__link"
+        [class.mobile-nav__link--active]="activeHref() === item.href"
+        [attr.aria-current]="activeHref() === item.href ? 'location' : null"
+        (click)="closeMenu()"
+      >
         {{ item.label }}
       </a>
     }
