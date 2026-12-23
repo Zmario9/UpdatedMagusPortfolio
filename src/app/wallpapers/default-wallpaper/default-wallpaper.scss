@@ -59,7 +59,7 @@
 
   &--compact {
     display: none;
-    bottom: 4rem;
+    bottom: 7rem; // antes era 4rem
     right: 3rem;
     width: 5rem;
     height: 5rem;
@@ -100,5 +100,6 @@
   .pixel-art-sprite {
     animation: none;
     opacity: 0.45;
+    will-change: auto;
   }
 }
