@@ -111,21 +111,64 @@
     &:hover {
       color: var(--color-primary);
     }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
   }
 
   &__track {
+    --fade-left: #000;
+    --fade-right: #000;
+    --track-bleed: var(--space-md); // 16px en móvil (mismo padding que %container-layout)
+
+    @include bp.respond-above('md') {
+      --track-bleed: var(--space-lg); // 24px en tablet/desktop
+    }
+
     display: flex;
     flex-wrap: nowrap;
     align-items: stretch;
     gap: var(--space-md);
+    margin-inline: calc(var(--track-bleed) * -1);
+    padding-inline: var(--track-bleed);
+    padding-bottom: var(--space-sm);
+    scroll-padding-inline: var(--track-bleed);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding-bottom: var(--space-sm);
     scrollbar-width: none;
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      var(--fade-left) 0%,
+      #000 var(--track-bleed),
+      #000 calc(100% - var(--track-bleed)),
+      var(--fade-right) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      var(--fade-left) 0%,
+      #000 var(--track-bleed),
+      #000 calc(100% - var(--track-bleed)),
+      var(--fade-right) 100%
+    );
+    transition:
+      --fade-left 200ms var(--ease-standard),
+      --fade-right 200ms var(--ease-standard);
 
     &::-webkit-scrollbar {
       display: none;
+    }
+
+    &--fade-left {
+      --fade-left: transparent;
+    }
+
+    &--fade-right {
+      --fade-right: transparent;
     }
   }
 }
@@ -133,7 +176,7 @@
 .project-card {
   @extend %interactive-card;
   flex: 0 0 84%;
-  min-height: 20rem; 
+  min-height: 20rem;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
@@ -247,5 +290,11 @@
 
   &__cta {
     @extend %btn-primary;
+  }
+}
+
+@include mx.reduced-motion {
+  .projects__track {
+    transition: none;
   }
 }

@@ -1,8 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  afterNextRender,
   computed,
+  inject,
   signal,
   viewChild,
 } from '@angular/core';
@@ -23,10 +26,13 @@ interface FilterOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Projects {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly trackRef = viewChild<ElementRef<HTMLElement>>('carouselTrack');
 
   protected readonly activeFilter = signal<ProjectFilter>('all');
   protected readonly selectedProject = signal<ProjectItem | null>(null);
+  protected readonly canScrollLeft = signal(false);
+  protected readonly canScrollRight = signal(false);
 
   protected readonly filterOptions: readonly FilterOption[] = [
     { id: 'all', label: 'Todos', count: PROJECTS_DATA.length },
@@ -49,11 +55,25 @@ export class Projects {
       : PROJECTS_DATA.filter((project) => project.category === filter);
   });
 
+  constructor() {
+    afterNextRender(() => {
+      this.updateScrollEdges();
+      const handleResize = (): void => this.updateScrollEdges();
+      window.addEventListener('resize', handleResize, { passive: true });
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('resize', handleResize);
+      });
+    });
+  }
+
   protected setFilter(filter: ProjectFilter): void {
     this.activeFilter.set(filter);
     const track = this.trackRef()?.nativeElement;
     if (track) {
       track.scrollLeft = 0;
+    }
+    if (typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => this.updateScrollEdges());
     }
   }
 
@@ -66,6 +86,17 @@ export class Projects {
     const firstCard = track.querySelector<HTMLElement>('article');
     const step = firstCard ? firstCard.offsetWidth + 16 : 320;
     track.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+
+  protected updateScrollEdges(): void {
+    const track = this.trackRef()?.nativeElement;
+    if (!track) {
+      return;
+    }
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    this.canScrollLeft.set(track.scrollLeft > 28);
+    this.canScrollRight.set(maxScroll - track.scrollLeft > 28);
   }
 
   protected openProject(project: ProjectItem): void {
