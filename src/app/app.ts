@@ -8,6 +8,7 @@ import { ScrollSpyService } from './layout/scroll-spy';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
 import { Projects } from './sections/projects/projects';
+import { Technologies } from './sections/technologies/technologies';
 import { Footer } from './layout/footer/footer';
 
 @Component({
@@ -20,6 +21,7 @@ import { Footer } from './layout/footer/footer';
     Hero, 
     About, 
     Projects,
+    Technologies,
     Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
