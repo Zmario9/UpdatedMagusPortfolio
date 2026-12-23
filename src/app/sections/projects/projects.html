@@ -1,0 +1,105 @@
+<section id="mis-proyectos" class="projects">
+  <div class="projects__header">
+    <div class="projects__heading">
+      <span class="projects__eyebrow">02 // MIS PROYECTOS</span>
+      <h2 class="projects__title">Proyectos realizados</h2>
+    </div>
+
+    <div class="projects__controls">
+      <div class="projects__filters" role="tablist" aria-label="Filtrar proyectos por categoría">
+        @for (option of filterOptions; track option.id) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeFilter() === option.id"
+            class="projects__filter-btn"
+            [class.projects__filter-btn--active]="activeFilter() === option.id"
+            (click)="setFilter(option.id)"
+          >
+            {{ option.label }} ({{ option.count }})
+          </button>
+        }
+      </div>
+
+      <div class="projects__arrows">
+        <button
+          type="button"
+          class="projects__arrow-btn"
+          aria-label="Proyecto anterior"
+          (click)="scrollCarousel(-1)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <button
+          type="button"
+          class="projects__arrow-btn"
+          aria-label="Siguiente proyecto"
+          (click)="scrollCarousel(1)"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div #carouselTrack class="projects__track" aria-label="Carrusel horizontal de proyectos">
+    @for (project of filteredProjects(); track project.id) {
+      <article class="project-card">
+        <div class="project-card__top">
+          <header class="project-card__header">
+            <span class="project-card__category">{{ project.categoryLabel }}</span>
+            <span class="material-symbols-outlined project-card__icon" aria-hidden="true">
+              {{ project.icon }}
+            </span>
+          </header>
+
+          <h3 class="project-card__title">{{ project.title }}</h3>
+          <p class="project-card__description">{{ project.description }}</p>
+        </div>
+
+        <div class="project-card__bottom">
+          <div class="project-card__stack">
+            @for (tech of project.stack; track tech) {
+              <span class="project-card__badge">{{ tech }}</span>
+            }
+          </div>
+
+          <button type="button" class="project-card__action" (click)="openProject(project)">
+            <span>Ver proyecto</span>
+            <span class="material-symbols-outlined project-card__action-icon" aria-hidden="true">
+              arrow_outward
+            </span>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- Modal reutilizable: el GIF solo se monta y descarga al abrir un proyecto -->
+<app-detail-modal
+  [isOpen]="selectedProject() !== null"
+  [eyebrow]="
+    selectedProject() ? 'PROYECTO // ' + selectedProject()!.categoryLabel.toUpperCase() : ''
+  "
+  [title]="selectedProject()?.title ?? ''"
+  (closed)="closeProject()"
+>
+  @if (selectedProject(); as project) {
+    <p class="project-modal__description">{{ project.description }}</p>
+
+    <div class="project-modal__stack">
+      @for (tech of project.stack; track tech) {
+        <span class="project-modal__badge">{{ tech }}</span>
+      }
+    </div>
+
+    <div class="project-modal__preview">
+      <img [src]="project.gifUrl" [alt]="'Vista previa de ' + project.title" loading="lazy" />
+    </div>
+  }
+
+  <a modalFooter href="#contactos" class="project-modal__cta" (click)="closeProject()">
+    ¡Contáctame!
+  </a>
+</app-detail-modal>
