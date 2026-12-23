@@ -1,0 +1,66 @@
+<section id="tecnologias" class="technologies">
+  <div class="technologies__heading">
+    <span class="technologies__eyebrow">03 // TECNOLOGÍAS</span>
+    <h2 class="technologies__title">Stack y conocimientos</h2>
+    <p class="technologies__subtitle">
+      Selecciona cualquier tecnología para abrir el detalle completo de conocimientos y herramientas
+      dominadas.
+    </p>
+  </div>
+
+  <div class="technologies__drawer" [class.technologies__drawer--expanded]="isExpanded()">
+    <div class="technologies__grid">
+      @for (tech of technologies; track tech.id) {
+        <button type="button" class="tech-card" (click)="openTechnology(tech)">
+          <span class="tech-card__top">
+            <span class="material-symbols-outlined tech-card__icon" aria-hidden="true">
+              {{ tech.icon }}
+            </span>
+            <span class="tech-card__count">{{ tech.skills.length }} temas</span>
+          </span>
+
+          <span class="tech-card__bottom">
+            <span class="tech-card__group">{{ tech.group }}</span>
+            <span class="tech-card__name">{{ tech.name }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="technologies__toggle-wrap">
+    <button
+      type="button"
+      class="technologies__toggle-btn"
+      [attr.aria-expanded]="isExpanded()"
+      (click)="toggleExpanded()"
+    >
+      <span>{{ isExpanded() ? 'Ver menos tecnologías' : 'Ver más tecnologías' }}</span>
+      <span
+        class="material-symbols-outlined technologies__toggle-icon"
+        [class.technologies__toggle-icon--rotated]="isExpanded()"
+        aria-hidden="true"
+      >
+        keyboard_arrow_down
+      </span>
+    </button>
+  </div>
+</section>
+
+<app-detail-modal
+  [isOpen]="selectedTech() !== null"
+  [eyebrow]="selectedTech() ? 'TECNOLOGÍA // ' + selectedTech()!.group.toUpperCase() : ''"
+  [title]="selectedTech()?.name ?? ''"
+  (closed)="closeTechnology()"
+>
+  @if (selectedTech(); as tech) {
+    <ul class="tech-modal__list">
+      @for (skill of tech.skills; track $index) {
+        <li class="tech-modal__item">
+          <span class="tech-modal__bullet" aria-hidden="true">›</span>
+          <span>{{ skill }}</span>
+        </li>
+      }
+    </ul>
+  }
+</app-detail-modal>
