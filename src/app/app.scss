@@ -1,0 +1,16 @@
+@use 'abstracts/placeholders';
+
+:host {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-main {
+  @extend %container-layout;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-block: var(--space-section) var(--space-xl);
+}

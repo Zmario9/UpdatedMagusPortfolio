@@ -5,10 +5,12 @@ import { Header } from './layout/header/header';
 import { MobileNav } from './layout/mobile-nav/mobile-nav';
 import { DEFAULT_NAV_ITEMS } from './layout/navigation.config';
 import { ScrollSpyService } from './layout/scroll-spy';
+import { Hero } from './sections/hero/hero';
+import { About } from './sections/about/about';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DefaultWallpaper, Header, MobileNav],
+  imports: [RouterOutlet, DefaultWallpaper, Header, MobileNav, Hero, About],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

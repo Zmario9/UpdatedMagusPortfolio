@@ -1,0 +1,121 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/mixins' as mx;
+@use 'abstracts/placeholders';
+
+:host {
+  display: block;
+}
+
+.hero {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-block: var(--space-xl);
+
+  &__eyebrow {
+    @extend %section-eyebrow;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    background-color: rgba(var(--color-surface-low-rgb), 0.85);
+    border: 1px solid var(--color-outline-variant);
+  }
+
+   &__title {
+    max-width: 56rem;
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+    color: var(--color-on-surface);
+
+    @include bp.respond-above('md') {
+      font-size: 56px;
+      line-height: 62px;
+      letter-spacing: -1px;
+    }
+  }
+
+  &__prefix--desktop {
+    display: none;
+
+    @include bp.respond-above('md') {
+      display: block;
+    }
+  }
+
+  &__prefix--mobile {
+    display: block;
+
+    @include bp.respond-above('md') {
+      display: none;
+    }
+  }
+
+  &__role-line {
+    display: block;
+    min-height: 76px; // reserva 2 líneas (2 × 38px) en móviles angostos para "aplicaciones móviles"
+
+    @include bp.respond-above('sm') {
+      min-height: 38px; // desde 640px cabe en 1 línea
+    }
+
+    @include bp.respond-above('md') {
+      min-height: 62px; // 1 línea en desktop (line-height: 62px)
+    }
+  }
+
+  &__highlight {
+    color: var(--color-primary);
+  }
+
+  &__cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--color-primary);
+    animation: blinkCursor 0.9s steps(2, start) infinite;
+  }
+
+  &__summary {
+    max-width: 65ch;
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-on-surface-variant);
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    padding-top: var(--space-sm);
+  }
+
+  &__btn-primary {
+    @extend %btn-primary;
+  }
+
+  &__btn-secondary {
+    @extend %btn-secondary;
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@include mx.reduced-motion {
+  .hero__cursor {
+    animation: none;
+  }
+}
