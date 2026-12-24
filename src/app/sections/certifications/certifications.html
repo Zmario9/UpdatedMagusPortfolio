@@ -1,0 +1,57 @@
+<section id="certificaciones" class="certifications">
+  <div class="certifications__header">
+    <div class="certifications__heading">
+      <span class="certifications__eyebrow">04 // CERTIFICACIONES</span>
+      <h2 class="certifications__title">CADIF1 — Academia de Software</h2>
+    </div>
+
+    <span class="certifications__specialty">Especialidad: Front-End / Programación</span>
+  </div>
+
+  <app-expandable-drawer
+    class="certifications__drawer"
+    [enabled]="certifications.length > 3"
+    expandLabel="Ver más certificaciones"
+    collapseLabel="Ver menos certificaciones"
+  >
+    <div class="certifications__grid">
+      @for (cert of certifications; track cert.id) {
+        <button type="button" class="cert-card" (click)="openCertification(cert)">
+          <span class="cert-card__content">
+            <span class="cert-card__top">
+              <span class="cert-card__number">CERTIFICADO {{ cert.number }}</span>
+              <span class="material-symbols-outlined cert-card__icon" aria-hidden="true">
+                verified
+              </span>
+            </span>
+
+            <span class="cert-card__title">{{ cert.title }}</span>
+            <span class="cert-card__detail">{{ cert.detail }}</span>
+          </span>
+
+          <span class="cert-card__cta">
+            <span>Ver certificado</span>
+            <span class="material-symbols-outlined cert-card__cta-icon" aria-hidden="true">
+              visibility
+            </span>
+          </span>
+        </button>
+      }
+    </div>
+  </app-expandable-drawer>
+</section>
+
+<app-detail-modal
+  [isOpen]="selectedCert() !== null"
+  [eyebrow]="selectedCert() ? 'CERTIFICACIÓN // ' + selectedCert()!.institution.toUpperCase() : ''"
+  [title]="selectedCert()?.title ?? ''"
+  (closed)="closeCertification()"
+>
+  @if (selectedCert(); as cert) {
+    <p class="cert-modal__detail">{{ cert.detail }}</p>
+
+    <div class="cert-modal__preview">
+      <img [src]="cert.imageUrl" [alt]="'Certificado de ' + cert.title" loading="lazy" />
+    </div>
+  }
+</app-detail-modal>

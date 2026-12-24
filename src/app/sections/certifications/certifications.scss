@@ -1,0 +1,153 @@
+@use 'abstracts/breakpoints' as bp;
+@use 'abstracts/placeholders';
+
+:host {
+  display: block;
+}
+
+.certifications {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+
+  &__drawer {
+    --drawer-collapsed-height: 46rem; // 3 certificados apilados + asomo del 4to en móvil
+
+    @include bp.respond-above('md') {
+      --drawer-collapsed-height: 18.5rem; // 1 fila de 3 certificados + asomo de la 2da fila
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+
+    @include bp.respond-above('md') {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  &__eyebrow {
+    @extend %section-eyebrow;
+  }
+
+  &__title {
+    @extend %section-title;
+  }
+
+  &__specialty {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    background-color: rgba(var(--color-surface-low-rgb), 0.85);
+    border: 1px solid var(--color-outline-variant);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--color-secondary);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    align-items: stretch;
+
+    @include bp.respond-above('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.cert-card {
+  @extend %interactive-card;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  text-align: left;
+  cursor: pointer;
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  &__top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  &__number {
+    @extend %section-eyebrow;
+  }
+
+  &__icon {
+    font-size: 18px;
+    color: var(--color-secondary);
+  }
+
+  &__title {
+    @extend %card-title;
+  }
+
+  &__detail {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--color-on-surface-variant);
+    text-wrap: pretty;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--color-primary);
+  }
+
+  &__cta-icon {
+    font-size: 16px;
+  }
+}
+
+.cert-modal {
+  &__detail {
+    text-wrap: pretty;
+  }
+
+  &__preview {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-low);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+    }
+  }
+}

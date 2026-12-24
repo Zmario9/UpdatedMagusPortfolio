@@ -9,6 +9,7 @@ import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
 import { Projects } from './sections/projects/projects';
 import { Technologies } from './sections/technologies/technologies';
+import { Certifications } from './sections/certifications/certifications';
 import { Footer } from './layout/footer/footer';
 
 @Component({
@@ -22,6 +23,7 @@ import { Footer } from './layout/footer/footer';
     About, 
     Projects,
     Technologies,
+    Certifications,
     Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'

@@ -1,0 +1,31 @@
+<div
+  class="expandable-drawer__content"
+  [class.expandable-drawer__content--collapsible]="enabled()"
+  [class.expandable-drawer__content--expanded]="isExpanded() || !enabled()"
+  [class.expandable-drawer__content--desktop-open]="disableOnDesktop()"
+>
+  <ng-content />
+</div>
+
+@if (enabled()) {
+  <div
+    class="expandable-drawer__toggle-wrap"
+    [class.expandable-drawer__toggle-wrap--desktop-hidden]="disableOnDesktop()"
+  >
+    <button
+      type="button"
+      class="expandable-drawer__toggle-btn"
+      [attr.aria-expanded]="isExpanded()"
+      (click)="toggle()"
+    >
+      <span>{{ isExpanded() ? collapseLabel() : expandLabel() }}</span>
+      <span
+        class="material-symbols-outlined expandable-drawer__toggle-icon"
+        [class.expandable-drawer__toggle-icon--rotated]="isExpanded()"
+        aria-hidden="true"
+      >
+        keyboard_arrow_down
+      </span>
+    </button>
+  </div>
+}
