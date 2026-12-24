@@ -5,48 +5,77 @@ export class ScrollSpyService {
   private readonly activeHrefState = signal<string | null>(null);
   readonly activeHref = this.activeHrefState.asReadonly();
 
-  private observer: IntersectionObserver | null = null;
-  private visibleIds = new Set<string>();
+  private scrollListener: (() => void) | null = null;
+  private resizeListener: (() => void) | null = null;
+  private rafId: number | null = null;
 
   observe(sectionIds: readonly string[]): void {
     this.disconnect();
 
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window === 'undefined') {
       return;
     }
 
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            this.visibleIds.add(entry.target.id);
-          } else {
-            this.visibleIds.delete(entry.target.id);
-          }
-        }
+    const computeActive = (): void => {
+      this.rafId = null;
 
-        // Mantiene el orden real de las secciones en la página
-        const activeId = sectionIds.find((id) => this.visibleIds.has(id)) ?? null;
-        this.activeHrefState.set(activeId ? `#${activeId}` : null);
-      },
-      {
-        // Banda de lectura debajo del header sticky
-        rootMargin: '-15% 0px -55% 0px',
-        threshold: 0,
-      },
-    );
+      const lastId = sectionIds[sectionIds.length - 1];
+      const isAtBottom =
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48;
 
-    for (const id of sectionIds) {
-      const element = document.getElementById(id);
-      if (element) {
-        this.observer.observe(element);
+      if (isAtBottom && lastId) {
+        this.activeHrefState.set(`#${lastId}`);
+        return;
       }
-    }
+
+      // Línea de lectura: 35% desde el borde superior (debajo del header sticky)
+      const triggerLine = window.innerHeight * 0.35;
+      let activeId: string | null = null;
+
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
+        if (!element) {
+          continue;
+        }
+        if (element.getBoundingClientRect().top <= triggerLine) {
+          activeId = id;
+        }
+      }
+
+      this.activeHrefState.set(activeId ? `#${activeId}` : null);
+    };
+
+    const scheduleUpdate = (): void => {
+      if (this.rafId !== null) {
+        return;
+      }
+      this.rafId = window.requestAnimationFrame(computeActive);
+    };
+
+    this.scrollListener = scheduleUpdate;
+    this.resizeListener = scheduleUpdate;
+
+    window.addEventListener('scroll', this.scrollListener, { passive: true });
+    window.addEventListener('resize', this.resizeListener, { passive: true });
+
+    computeActive();
   }
 
   disconnect(): void {
-    this.observer?.disconnect();
-    this.observer = null;
-    this.visibleIds.clear();
+    if (this.rafId !== null) {
+      window.cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+
+    if (this.scrollListener) {
+      window.removeEventListener('scroll', this.scrollListener);
+      this.scrollListener = null;
+    }
+
+    if (this.resizeListener) {
+      window.removeEventListener('resize', this.resizeListener);
+      this.resizeListener = null;
+    }
   }
 }
