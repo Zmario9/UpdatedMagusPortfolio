@@ -1,0 +1,71 @@
+<section id="contactos" class="contacts">
+  <article class="contacts__card">
+    <div class="contacts__heading">
+      <span class="contacts__eyebrow">05 // CONTACTOS</span>
+      <h2 class="contacts__title">¿Hablamos de tu próximo proyecto?</h2>
+      <p class="contacts__subtitle">
+        Disponible para colaboraciones web, desarrollo Front-End, aplicaciones móviles y proyectos
+        creativos.
+      </p>
+    </div>
+
+    <div class="contacts__channels">
+      @for (contact of contacts; track contact.id) {
+        @if (contact.href) {
+          <a
+            [href]="contact.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item contact-item--interactive"
+          >
+            <span
+              class="material-symbols-outlined contact-item__icon"
+              [class]="'material-symbols-outlined contact-item__icon contact-item__icon--' + contact.accent"
+              aria-hidden="true"
+            >
+              {{ contact.icon }}
+            </span>
+            <span class="contact-item__text">
+              <span class="contact-item__label">{{ contact.label }}</span>
+              <span class="contact-item__value">{{ contact.value }}</span>
+            </span>
+          </a>
+        } @else if (contact.copyValue) {
+          <button
+            type="button"
+            class="contact-item contact-item--interactive"
+            [attr.aria-label]="'Copiar usuario de ' + contact.label + ': ' + contact.value"
+            (click)="copyContact(contact)"
+          >
+            <span
+              class="material-symbols-outlined contact-item__icon"
+              [class]="'material-symbols-outlined contact-item__icon contact-item__icon--' + contact.accent"
+              aria-hidden="true"
+            >
+              {{ copiedId() === contact.id ? 'check' : contact.icon }}
+            </span>
+            <span class="contact-item__text">
+              <span class="contact-item__label">
+                {{ copiedId() === contact.id ? '¡Copiado!' : contact.label }}
+              </span>
+              <span class="contact-item__value">{{ contact.value }}</span>
+            </span>
+          </button>
+        } @else {
+          <div class="contact-item contact-item--muted">
+            <span
+              class="material-symbols-outlined contact-item__icon contact-item__icon--muted"
+              aria-hidden="true"
+            >
+              {{ contact.icon }}
+            </span>
+            <span class="contact-item__text">
+              <span class="contact-item__label">{{ contact.label }}</span>
+              <span class="contact-item__value">{{ contact.value }}</span>
+            </span>
+          </div>
+        }
+      }
+    </div>
+  </article>
+</section>
