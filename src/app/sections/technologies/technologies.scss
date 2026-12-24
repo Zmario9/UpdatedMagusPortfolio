@@ -1,6 +1,6 @@
 @use 'abstracts/breakpoints' as bp;
 @use 'abstracts/placeholders' as ph;
-@use 'abstracts/mixins' as mx;
+//@use 'abstracts/mixins' as mx;
 
 :host {
   display: block;
@@ -45,57 +45,6 @@
 
     @include bp.respond-above('lg') {
       grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-    &__drawer {
-    position: relative;
-    overflow: hidden;
-    // 3 filas completas + un pequeño asomo de la 4ta fila difuminándose
-    max-height: 25.5rem;
-    padding: 2px;
-    margin: -2px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-    transition: max-height 420ms var(--ease-surface);
-
-    &--expanded {
-      max-height: 100rem;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    // En desktop (4 cols × 3 filas = 12 techs) no hace falta colapsar por ahora
-    @include bp.respond-above('lg') {
-      max-height: none;
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-  }
-
-  &__toggle-wrap {
-    display: flex;
-    justify-content: center;
-    margin-top: calc(var(--space-sm) * -1);
-
-    @include bp.respond-above('lg') {
-      display: none;
-    }
-  }
-
-  &__toggle-btn {
-    @extend %btn-secondary;
-    padding: var(--space-xs) var(--space-lg);
-    gap: var(--space-xs);
-  }
-
-  &__toggle-icon {
-    font-size: 20px;
-    transition: transform 250ms var(--ease-surface);
-
-    &--rotated {
-      transform: rotate(180deg);
     }
   }
 }
@@ -177,12 +126,5 @@
     font-family: var(--font-mono);
     color: var(--color-primary);
     flex-shrink: 0;
-  }
-}
-
-@include mx.reduced-motion {
-  .technologies__drawer,
-  .technologies__toggle-icon {
-    transition: none;
   }
 }
