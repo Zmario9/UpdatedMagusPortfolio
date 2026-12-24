@@ -10,6 +10,7 @@ import { About } from './sections/about/about';
 import { Projects } from './sections/projects/projects';
 import { Technologies } from './sections/technologies/technologies';
 import { Certifications } from './sections/certifications/certifications';
+import { Contacts } from './sections/contacts/contacts';
 import { Footer } from './layout/footer/footer';
 
 @Component({
@@ -24,6 +25,7 @@ import { Footer } from './layout/footer/footer';
     Projects,
     Technologies,
     Certifications,
+    Contacts,
     Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
